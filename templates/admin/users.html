@@ -1,0 +1,42 @@
+{% extends "admin/layout.html" %}
+{% block title %}Quản lý người dùng{% endblock %}
+{% block page_title %}Quản lý người dùng{% endblock %}
+
+{% block admin_content %}
+<div class="admin-panel">
+  <div class="admin-toolbar">
+    <div class="admin-toolbar-left">
+      <div class="a-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="userSearch" placeholder="Tìm theo tên, email…" />
+      </div>
+      <select id="userRoleFilter" class="a-select">
+        <option value="">Tất cả vai trò</option>
+        <option value="admin">Quản trị viên</option>
+        <option value="customer">Khách hàng</option>
+      </select>
+    </div>
+    <p class="admin-toolbar-note">Tài khoản mới do khách hàng tự đăng ký tại trang <em>/register</em>.</p>
+  </div>
+
+  <div class="admin-table-wrap">
+    <table class="admin-table" id="usersTable">
+      <thead>
+        <tr>
+          <th>Họ tên</th>
+          <th>Email</th>
+          <th>Số điện thoại</th>
+          <th>Vai trò</th>
+          <th>Ngày tạo</th>
+          <th class="col-actions">Hành động</th>
+        </tr>
+      </thead>
+      <tbody id="usersTableBody">
+        <tr><td colspan="6" class="admin-table-empty">Đang tải…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="admin-pagination" id="usersPagination"></div>
+</div>
+{% endblock %}

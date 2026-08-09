@@ -1,0 +1,49 @@
+# =========================================================
+# BOOK CORNER — .gitignore
+# =========================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# ---------- Môi trường ảo (virtualenv) ----------
+venv/
+env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ---------- Biến môi trường / cấu hình nhạy cảm ----------
+.env
+.env.*
+.flaskenv
+instance/
+
+
+# ---------- Claude Code (cấu hình cá nhân, không chia sẻ) ----------
+.claude/settings.local.json
+
+# ---------- IDE / Editor ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- Hệ điều hành ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Log / cache khác ----------
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

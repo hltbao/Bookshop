@@ -1,0 +1,58 @@
+{% extends "admin/layout.html" %}
+{% block title %}Quản lý danh mục{% endblock %}
+{% block page_title %}Quản lý danh mục{% endblock %}
+
+{% block admin_content %}
+<div class="admin-panel">
+  <div class="admin-toolbar">
+    <div class="admin-toolbar-left">
+      <div class="a-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="categorySearch" placeholder="Tìm theo tên danh mục…" />
+      </div>
+    </div>
+    <button type="button" class="a-btn a-btn-primary" id="addCategoryBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Thêm danh mục
+    </button>
+  </div>
+
+  <div class="admin-table-wrap">
+    <table class="admin-table" id="categoriesTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tên danh mục</th>
+          <th>Số lượng sách</th>
+          <th class="col-actions">Hành động</th>
+        </tr>
+      </thead>
+      <tbody id="categoriesTableBody">
+        <tr><td colspan="4" class="admin-table-empty">Đang tải…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============ MODAL THÊM / SỬA DANH MỤC ============ -->
+<div class="admin-modal-overlay" id="categoryModal">
+  <div class="admin-modal admin-modal-sm">
+    <button type="button" class="admin-modal-close" data-modal-close aria-label="Đóng">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+    </button>
+    <h3 id="categoryModalTitle">Thêm danh mục</h3>
+    <form id="categoryForm" novalidate>
+      <input type="hidden" id="cat-id" />
+      <div class="form-group">
+        <label for="cat-name">Tên danh mục <span class="required">*</span></label>
+        <input type="text" id="cat-name" placeholder="VD: Kỹ năng sống" />
+        <div class="error-msg" id="cat-name-error">Tên danh mục cần tối thiểu 2 ký tự.</div>
+      </div>
+      <div class="admin-modal-actions">
+        <button type="button" class="a-btn a-btn-outline" data-modal-close>Huỷ</button>
+        <button type="submit" class="a-btn a-btn-primary" id="cat-submit">Lưu danh mục</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

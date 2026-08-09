@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Đăng nhập — Book Corner{% endblock %}
+{% block description %}Đăng nhập tài khoản Book Corner để tiếp tục mua sắm và theo dõi đơn hàng của bạn.{% endblock %}
+
+{% block content %}
+<!-- ============ PAGE BANNER ============ -->
+<section class="page-banner">
+  <div class="container">
+    <h1>Đăng nhập</h1>
+    <div class="breadcrumb">
+      <a href="{{ url_for('home') }}">Trang chủ</a><span class="sep">/</span><span class="current">Đăng nhập</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ĐĂNG NHẬP ============ -->
+<section>
+  <div class="container">
+    <div class="auth-wrap">
+      <div class="contact-form-card auth-card" data-reveal>
+        <h3>Chào mừng trở lại</h3>
+        <p>Đăng nhập bằng email và mật khẩu bạn đã dùng để đăng ký tài khoản Book Corner.</p>
+
+        <div class="form-success" id="formSuccess">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16 9"/></svg>
+          <span>Đăng nhập thành công! Đang chuyển hướng…</span>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="lg-email">Email <span class="required">*</span></label>
+            <input type="email" id="lg-email" name="email" autocomplete="email" placeholder="ban@email.com" />
+            <div class="error-msg" id="lg-email-error">Email không hợp lệ.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="lg-password">Mật khẩu <span class="required">*</span></label>
+            <input type="password" id="lg-password" name="password" autocomplete="current-password" placeholder="Nhập mật khẩu của bạn" />
+            <div class="error-msg" id="lg-password-error">Email hoặc mật khẩu không đúng.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="lg-submit">Đăng nhập</button>
+        </form>
+
+        <p class="auth-switch">Chưa có tài khoản? <a href="{{ url_for('register') }}">Đăng ký ngay</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

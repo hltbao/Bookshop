@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Book Corner — Thế giới sách trong tầm tay bạn{% endblock %}
+{% block description %}Book Corner — Cửa hàng sách online với hàng ngàn đầu sách Thiếu nhi, Văn học, Giáo trình, Khoa học kỹ thuật.{% endblock %}
+
+{% block content %}
+<!-- ============ HERO CAROUSEL ============ -->
+<section class="hero">
+  <div class="carousel-track">
+
+    <div class="carousel-slide slide-1 active">
+      <div class="container slide-inner">
+        <div class="slide-text">
+          <span class="slide-eyebrow">📚 Chào mừng bạn đến với Book Corner</span>
+          <h1>Thế giới sách <em>trong tầm tay</em> bạn</h1>
+          <p>Hàng ngàn đầu sách Thiếu nhi, Văn học, Giáo trình và Khoa học kỹ thuật — giao hàng nhanh toàn quốc, giá luôn tốt.</p>
+          <div class="slide-actions">
+            <a href="{{ url_for('products') }}" class="btn btn-primary">Khám phá ngay</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline">Liên hệ tư vấn</a>
+          </div>
+        </div>
+        <div class="slide-visual">
+          <div class="book-stack">
+            <img src="{{ url_for('static', filename='images/products/8935244826487.jpg') }}" alt="Búp Sen Xanh" />
+            <img src="{{ url_for('static', filename='images/products/biaao-01.jpg') }}" alt="Sao Chúng Ta Lại Ngủ" />
+            <img src="{{ url_for('static', filename='images/products/8934974178590.jpg') }}" alt="Còn Chút Gì Để Nhớ" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-slide slide-2">
+      <div class="container slide-inner">
+        <div class="slide-text">
+          <span class="slide-eyebrow">🧸 Danh mục nổi bật</span>
+          <h1>Sách <em>Thiếu Nhi</em> nuôi dưỡng tâm hồn</h1>
+          <p>Tuyển tập truyện hay, sách kỹ năng và tri thức giúp bé yêu khám phá thế giới mỗi ngày.</p>
+          <div class="slide-actions">
+            <a href="{{ url_for('products') }}?category=1" class="btn btn-primary">Xem sách Thiếu Nhi</a>
+          </div>
+        </div>
+        <div class="slide-visual">
+          <div class="book-stack">
+            <img src="{{ url_for('static', filename='images/products/mu_10.jpg') }}" alt="Lớp Học Mật Ngữ" />
+            <img src="{{ url_for('static', filename='images/products/image_187162.jpg') }}" alt="Tuổi Thơ Dữ Dội" />
+            <img src="{{ url_for('static', filename='images/products/untitled-2_1_33.jpg') }}" alt="Búp Sen Xanh" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-slide slide-3">
+      <div class="container slide-inner">
+        <div class="slide-text">
+          <span class="slide-eyebrow">✒️ Đừng bỏ lỡ</span>
+          <h1>Đắm mình vào <em>Văn Học</em> Việt Nam &amp; thế giới</h1>
+          <p>Từ Nguyễn Nhật Ánh đến những tác giả quốc tế nổi tiếng — mỗi trang sách là một cảm xúc.</p>
+          <div class="slide-actions">
+            <a href="{{ url_for('products') }}?category=2" class="btn btn-primary">Xem sách Văn Học</a>
+          </div>
+        </div>
+        <div class="slide-visual">
+          <div class="book-stack">
+            <img src="{{ url_for('static', filename='images/products/8934974178613.jpg') }}" alt="Hạ Đỏ" />
+            <img src="{{ url_for('static', filename='images/products/8934974178583.jpg') }}" alt="Cô Gái Đến Từ Hôm Qua" />
+            <img src="{{ url_for('static', filename='images/products/8934974182375.jpg') }}" alt="Người Đàn Ông Mang Tên Ove" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-slide slide-4">
+      <div class="container slide-inner">
+        <div class="slide-text">
+          <span class="slide-eyebrow">🔬 Học thuật &amp; Công nghệ</span>
+          <h1>Trang bị tri thức với sách <em>Khoa học Kỹ thuật</em></h1>
+          <p>Giáo trình đại học, sách AI, kinh tế và kỹ năng chuyên sâu dành cho người không ngừng học hỏi.</p>
+          <div class="slide-actions">
+            <a href="{{ url_for('products') }}?category=4" class="btn btn-primary">Khám phá ngay</a>
+          </div>
+        </div>
+        <div class="slide-visual">
+          <div class="book-stack">
+            <img src="{{ url_for('static', filename='images/products/z7331841143034_82f15b2774b7471db7b3f6bd9c75e521.jpg') }}" alt="Kỹ Thuật AI" />
+            <img src="{{ url_for('static', filename='images/products/9786044872643_1_1.jpg') }}" alt="Kinh Tế Học Vĩ Mô" />
+            <img src="{{ url_for('static', filename='images/products/25_9_1.jpg') }}" alt="Google Gemini Toàn Tập" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-arrow carousel-prev" aria-label="Slide trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button class="carousel-arrow carousel-next" aria-label="Slide sau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+    <div class="carousel-dots"></div>
+  </div>
+</section>
+
+<!-- ============ DANH MỤC NỔI BẬT ============ -->
+<section class="category-strip">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <span class="tag">Danh mục</span>
+        <h2>Khám phá theo sở thích của bạn</h2>
+      </div>
+    </div>
+    <div class="category-grid" id="categoryGrid"></div>
+  </div>
+</section>
+
+<!-- ============ SẢN PHẨM MỚI NHẤT ============ -->
+<section class="newest-section">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <span class="tag">Vừa cập bến</span>
+        <h2>Sản phẩm mới nhất</h2>
+        <p>Những đầu sách vừa được cập nhật tại Book Corner</p>
+      </div>
+      <a href="{{ url_for('products') }}" class="link-arrow">Xem tất cả sản phẩm <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+    </div>
+    <div class="product-grid" id="newestGrid"></div>
+  </div>
+</section>
+
+<!-- ============ PROMO BANNER ============ -->
+<section>
+  <div class="container">
+    <div class="promo-banner" data-reveal>
+      <div>
+        <h3>Ưu đãi hội viên Book Corner</h3>
+        <p>Đăng ký thành viên để nhận ưu đãi giảm giá, thông báo sách mới và quà tặng sinh nhật mỗi năm.</p>
+      </div>
+      <a href="{{ url_for('contact') }}" class="btn btn-primary">Liên hệ đăng ký</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="newsletter">
+  <div class="container">
+    <div>
+      <h3>Đăng ký nhận bản tin</h3>
+      <p>Cập nhật sách mới &amp; ưu đãi hấp dẫn mỗi tuần.</p>
+    </div>
+    <form class="newsletter-form" id="newsletterForm">
+      <input type="email" placeholder="Nhập email của bạn" required />
+      <button type="submit" class="btn btn-navy">Đăng ký</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "admin/layout.html" %}
+{% block title %}Quản lý phản hồi{% endblock %}
+{% block page_title %}Quản lý phản hồi{% endblock %}
+
+{% block admin_content %}
+<div class="admin-panel">
+  <div class="admin-toolbar">
+    <div class="admin-toolbar-left">
+      <div class="a-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="feedbackSearch" placeholder="Tìm theo tên, email, chủ đề…" />
+      </div>
+      <select id="feedbackStatusFilter" class="a-select">
+        <option value="">Tất cả trạng thái</option>
+        <option value="new">Mới</option>
+        <option value="read">Đã xem</option>
+        <option value="replied">Đã phản hồi</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="admin-table-wrap">
+    <table class="admin-table" id="feedbackTable">
+      <thead>
+        <tr>
+          <th>Người gửi</th>
+          <th>Liên hệ</th>
+          <th>Chủ đề</th>
+          <th>Nội dung</th>
+          <th>Trạng thái</th>
+          <th>Ngày gửi</th>
+          <th class="col-actions">Hành động</th>
+        </tr>
+      </thead>
+      <tbody id="feedbackTableBody">
+        <tr><td colspan="7" class="admin-table-empty">Đang tải…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="admin-pagination" id="feedbackPagination"></div>
+</div>
+
+<!-- ============ MODAL XEM CHI TIẾT PHẢN HỒI ============ -->
+<div class="admin-modal-overlay" id="feedbackDetailModal">
+  <div class="admin-modal">
+    <button type="button" class="admin-modal-close" data-modal-close aria-label="Đóng">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+    </button>
+    <h3 id="fbDetailSubject">Chủ đề phản hồi</h3>
+    <div class="admin-detail-meta">
+      <span id="fbDetailFrom">—</span>
+      <span id="fbDetailDate">—</span>
+    </div>
+    <p class="admin-detail-message" id="fbDetailMessage">—</p>
+    <div class="form-group">
+      <label for="fbDetailStatus">Trạng thái</label>
+      <select id="fbDetailStatus" class="a-select">
+        <option value="new">Mới</option>
+        <option value="read">Đã xem</option>
+        <option value="replied">Đã phản hồi</option>
+      </select>
+    </div>
+    <div class="admin-modal-actions">
+      <button type="button" class="a-btn a-btn-outline" data-modal-close>Đóng</button>
+      <button type="button" class="a-btn a-btn-primary" id="fbDetailSave">Lưu trạng thái</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

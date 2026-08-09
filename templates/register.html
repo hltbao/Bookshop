@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Đăng ký tài khoản — Book Corner{% endblock %}
+{% block description %}Tạo tài khoản Book Corner để đặt sách, theo dõi đơn hàng và nhận ưu đãi dành riêng cho thành viên.{% endblock %}
+
+{% block content %}
+<!-- ============ PAGE BANNER ============ -->
+<section class="page-banner">
+  <div class="container">
+    <h1>Đăng ký tài khoản</h1>
+    <div class="breadcrumb">
+      <a href="{{ url_for('home') }}">Trang chủ</a><span class="sep">/</span><span class="current">Đăng ký</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ĐĂNG KÝ ============ -->
+<section>
+  <div class="container">
+    <div class="auth-wrap">
+      <div class="contact-form-card auth-card" data-reveal>
+        <h3>Tạo tài khoản mới</h3>
+        <p>Đăng ký để đặt sách nhanh hơn, theo dõi đơn hàng và nhận ưu đãi dành riêng cho thành viên Book Corner.</p>
+
+        <div class="form-success" id="formSuccess">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16 9"/></svg>
+          <span>Đăng ký thành công! Đang chuyển hướng…</span>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="rg-name">Họ và tên <span class="required">*</span></label>
+            <input type="text" id="rg-name" name="name" autocomplete="name" placeholder="Nguyễn Văn A" />
+            <div class="error-msg">Vui lòng nhập họ tên hợp lệ (tối thiểu 2 ký tự).</div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rg-email">Email <span class="required">*</span></label>
+              <input type="email" id="rg-email" name="email" autocomplete="email" placeholder="ban@email.com" />
+              <div class="error-msg" id="rg-email-error">Email không hợp lệ.</div>
+            </div>
+            <div class="form-group">
+              <label for="rg-phone">Số điện thoại</label>
+              <input type="tel" id="rg-phone" name="phone" autocomplete="tel" placeholder="09xx xxx xxx" />
+              <div class="error-msg">Số điện thoại không hợp lệ.</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rg-password">Mật khẩu <span class="required">*</span></label>
+              <input type="password" id="rg-password" name="password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" />
+              <div class="error-msg">Mật khẩu cần tối thiểu 6 ký tự.</div>
+            </div>
+            <div class="form-group">
+              <label for="rg-confirm">Xác nhận mật khẩu <span class="required">*</span></label>
+              <input type="password" id="rg-confirm" name="confirm_password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" />
+              <div class="error-msg">Mật khẩu xác nhận không khớp.</div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="rg-submit">Đăng ký</button>
+        </form>
+
+        <p class="auth-switch">Đã có tài khoản? <a href="{{ url_for('login') }}">Đăng nhập ngay</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

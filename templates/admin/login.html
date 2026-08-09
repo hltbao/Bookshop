@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Đăng nhập quản trị — Book Corner Admin</title>
+<link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+</head>
+<body class="admin-login-body">
+
+<div class="admin-login-wrap">
+  <div class="admin-login-card">
+    <div class="admin-login-brand">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Book Corner logo" />
+      <span>Book <em>Corner</em></span>
+    </div>
+    <p class="admin-login-sub">Đăng nhập quản trị viên để quản lý sách, danh mục, người dùng và phản hồi.</p>
+
+    <div class="form-success" id="formSuccess">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16 9"/></svg>
+      <span>Đăng nhập thành công! Đang chuyển hướng…</span>
+    </div>
+
+    <form id="adminLoginForm" novalidate>
+      <div class="form-group">
+        <label for="al-email">Email quản trị <span class="required">*</span></label>
+        <input type="email" id="al-email" name="email" autocomplete="email" placeholder="admin@bookcorner.vn" />
+        <div class="error-msg" id="al-email-error">Email không hợp lệ.</div>
+      </div>
+      <div class="form-group">
+        <label for="al-password">Mật khẩu <span class="required">*</span></label>
+        <input type="password" id="al-password" name="password" autocomplete="current-password" placeholder="Nhập mật khẩu quản trị" />
+        <div class="error-msg" id="al-password-error">Email hoặc mật khẩu không đúng.</div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="al-submit">Đăng nhập</button>
+    </form>
+
+    <a href="{{ url_for('home') }}" class="admin-login-back">← Quay lại trang khách hàng</a>
+  </div>
+</div>
+
+<script>
+  window.ADMIN_CONFIG = {
+    loginApiUrl: "{{ url_for('admin.api_admin_login') }}",
+    dashboardUrl: "{{ url_for('admin.dashboard') }}"
+  };
+</script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

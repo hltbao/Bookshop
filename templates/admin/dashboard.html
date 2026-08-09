@@ -1,0 +1,75 @@
+{% extends "admin/layout.html" %}
+{% block title %}Tổng quan{% endblock %}
+{% block page_title %}Tổng quan{% endblock %}
+
+{% block admin_content %}
+<div class="stat-grid" id="statGrid">
+  <div class="stat-card">
+    <span class="stat-icon navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+    <div class="stat-body">
+      <strong id="statBooks">–</strong>
+      <span>Tổng số sách</span>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="7.5" x2="12" y2="13"/><circle cx="12" cy="16.3" r=".6" fill="currentColor" stroke="none"/></svg></span>
+    <div class="stat-body">
+      <strong id="statOutOfStock">–</strong>
+      <span>Sách hết hàng</span>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.9 12.9 20.6a2 2 0 0 1-2.8 0l-8-8V3h9.6l8 8a2 2 0 0 1 0 2.9z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+    <div class="stat-body">
+      <strong id="statCategories">–</strong>
+      <span>Danh mục</span>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+    <div class="stat-body">
+      <strong id="statUsers">–</strong>
+      <span id="statUsersLabel">Người dùng</span>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h5l2 3h4l2-3h5"/><path d="M5.4 5h13.2L21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6L5.4 5z"/></svg></span>
+    <div class="stat-body">
+      <strong id="statNewFeedback">–</strong>
+      <span>Phản hồi mới</span>
+    </div>
+  </div>
+</div>
+
+<div class="admin-grid-2">
+  <div class="admin-panel">
+    <div class="admin-panel-head">
+      <h3>Người dùng mới đăng ký</h3>
+      <a href="{{ url_for('admin.users_page') }}" class="admin-panel-link">Xem tất cả →</a>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table" id="recentUsersTable">
+        <thead>
+          <tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Ngày tạo</th></tr>
+        </thead>
+        <tbody><tr><td colspan="4" class="admin-table-empty">Đang tải…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="admin-panel">
+    <div class="admin-panel-head">
+      <h3>Phản hồi gần đây</h3>
+      <a href="{{ url_for('admin.feedback_page') }}" class="admin-panel-link">Xem tất cả →</a>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table" id="recentFeedbackTable">
+        <thead>
+          <tr><th>Người gửi</th><th>Chủ đề</th><th>Trạng thái</th><th>Ngày gửi</th></tr>
+        </thead>
+        <tbody><tr><td colspan="4" class="admin-table-empty">Đang tải…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

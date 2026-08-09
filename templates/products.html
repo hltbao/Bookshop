@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Sản phẩm — Book Corner{% endblock %}
+{% block description %}Danh sách sách tại Book Corner theo danh mục: Thiếu nhi, Văn học, Giáo trình, Khoa học kỹ thuật.{% endblock %}
+
+{% block content %}
+<!-- ============ PAGE BANNER ============ -->
+<section class="page-banner">
+  <div class="container">
+    <h1>Danh sách sản phẩm</h1>
+    <div class="breadcrumb">
+      <a href="{{ url_for('home') }}">Trang chủ</a><span class="sep">/</span><span class="current">Sản phẩm</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="products-layout">
+  <div class="container">
+
+    <div class="toolbar">
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div class="toolbar-right">
+        <form class="search-box" role="search" onsubmit="return false">
+          <input type="text" id="productSearch" placeholder="Tìm theo tên sách, tác giả…" aria-label="Tìm kiếm sản phẩm" />
+          <button type="submit" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+        </form>
+        <select class="sort-select" id="sortSelect" aria-label="Sắp xếp">
+          <option value="newest">Mới nhất</option>
+          <option value="price-asc">Giá: Thấp đến cao</option>
+          <option value="price-desc">Giá: Cao đến thấp</option>
+          <option value="name-asc">Tên: A - Z</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="results-meta" id="resultsMeta"></p>
+
+    <div class="product-grid" id="productsGrid"></div>
+
+    <div class="pagination" id="pagination"></div>
+  </div>
+</section>
+{% endblock %}
